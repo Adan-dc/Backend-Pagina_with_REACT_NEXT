@@ -123,4 +123,23 @@ public class UsuarioService {
 
         return usuarioRepository.save(nuevo);
     }
+    public boolean esAdminOVendedor(String auth0Id) {
+        var usuarioEncontrado = usuarioRepository.findByAuth0Id(auth0Id);
+
+        if (usuarioEncontrado.isEmpty()) {
+            return false;
+        }
+
+        String rol = usuarioEncontrado.get().getRol();
+        return "ADMIN".equals(rol) || "VENDEDOR".equals(rol);
+    }
+
+    public Usuario buscarPorId(Long id) {
+        return usuarioRepository
+                .findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Usuario no encontrado"
+                ));
+    }
 }
