@@ -75,5 +75,10 @@ public class UsuarioController {
     public ResponseEntity<Void> eliminarTrabajador(@PathVariable Long id){
         usuarioService.eliminarUsuario(id);
         return ResponseEntity.noContent().build();
-    } 
+    }
+    @GetMapping("/{id}")
+    @PreAuthorize("@usuarioService.esAdminOVendedor(authentication.name)")
+    public Usuario buscarPorId(@PathVariable Long id) {
+        return usuarioService.buscarPorId(id);
+    }
 }
