@@ -29,6 +29,12 @@ public class Orden {
 
     private Long clienteId;
 
+    private String nombreCliente;
+
+    private String apellidosCliente;
+
+    private String correoCliente;
+
     private LocalDate fecha;
 
     private Integer total;
